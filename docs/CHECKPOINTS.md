@@ -13,7 +13,8 @@
 | S2 | generator (dev 30 / test 80, SHA-256), eval bench, 10 perturbations, blind-arbiter + mock-LLM tests (43 tests) | ✅ done (M1) |
 | S2 | test split run once: 80/80, 0 % invalid citations | ✅ `results/eval-report-test.md` |
 | S3 | Streamlit portal (claim, EvidenceStore, decision, review queue, metrics) | ✅ `ui/app.py` |
-| EXP | fraud tabular (Kaggle) · LLM explanations (qwen2.5:3b) · retrieval (BM25/dense/hybrid/rerank) · vision on VehiDE (CLIP/moondream) | 🔄 running (M1) |
+| EXP | fraud tabular (Kaggle) · LLM explanations (qwen2.5:3b) · retrieval (BM25/dense/hybrid/rerank) · vision on VehiDE (CLIP/moondream/YOLO-World) | ✅ done (M1), `results/experiments/` + README |
+| COLAB | YOLO fine-tuned on VehiDE: `notebooks/train_yolo_vehide_colab.ipynb` (T4, ~60–90 min) → `models/vehide-yolo.pt` + `results/experiments/yolo_vehide_colab.json` | ☐ M1 runs it in Colab |
 | ⬆ | push to central `BendaoudHamza/Hackathon_src` | ❌ **403**: `ismailsoud` has no write access → accept the organiser's invitation |
 | M2 | blind split, citation audit, fresh-clone check, slides, demo video | ☐ see below |
 
