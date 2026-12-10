@@ -1,0 +1,72 @@
+{
+  "dataset": "VehiDE (Kaggle hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection, Apache-2.0)",
+  "annotation_file": "0Val_via_annos.json",
+  "images_with_annotations": 2324,
+  "raw_class_counts": {
+    "tray_son": 2380,
+    "mop_lom": 972,
+    "rach": 963,
+    "be_den": 458,
+    "mat_bo_phan": 448,
+    "thung": 417,
+    "vo_kinh": 397
+  },
+  "class_map": {
+    "mop_lom": "dent",
+    "tray_son": "scratch",
+    "rach": "torn part",
+    "mat_bo_phan": "missing part",
+    "thung": "puncture",
+    "vo_kinh": "broken glass",
+    "be_den": "broken lamp",
+    "nut": "crack"
+  },
+  "sample_n": 120,
+  "note": "every VehiDE image contains damage: damage-present = recall only (no negatives)",
+  "majority_baseline_type_acc": 0.25,
+  "sample_dominant_types": {
+    "scratch": 30,
+    "torn part": 12,
+    "broken glass": 22,
+    "broken lamp": 20,
+    "dent": 17,
+    "missing part": 14,
+    "puncture": 5
+  },
+  "quality_gate_pass_rate": 1.0,
+  "clip_load_s": 113.0,
+  "clip": {
+    "model": "openai/clip-vit-base-patch32",
+    "damage_present_recall": 0.717,
+    "type_top1_acc": 0.342,
+    "type_top3_acc": 0.633,
+    "latency_ms_mean": 463.0
+  },
+  "moondream_errors": [
+    "TimeoutError: timed out",
+    "HTTPError: HTTP Error 500: Internal Server Error",
+    "HTTPError: HTTP Error 500: Internal Server Error",
+    "HTTPError: HTTP Error 500: Internal Server Error",
+    "HTTPError: HTTP Error 500: Internal Server Error",
+    "HTTPError: HTTP Error 500: Internal Server Error",
+    "HTTPError: HTTP Error 500: Internal Server Error",
+    "HTTPError: HTTP Error 500: Internal Server Error",
+    "HTTPError: HTTP Error 500: Internal Server Error"
+  ],
+  "moondream": {
+    "model": "moondream (Ollama)",
+    "n": 25,
+    "errors": 9,
+    "damage_present_recall": 0.688,
+    "type_acc": 0.125,
+    "json_parse_rate": 0.75,
+    "latency_ms_mean": 33221.6
+  },
+  "yolo_world": {
+    "model": "yolov8s-worldv2 (zero-shot)",
+    "n": 60,
+    "any_detection_rate": 0.683,
+    "hit_rate_iou30": 0.283,
+    "latency_ms_mean": 295.2
+  }
+}

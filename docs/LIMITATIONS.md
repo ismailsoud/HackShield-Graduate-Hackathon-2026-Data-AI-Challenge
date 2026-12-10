@@ -3,7 +3,7 @@
 ## What is NOT proven by our numbers
 
 - **The data is synthetic.** The reference, dev and test splits come from the organiser cases and from our own generator. The test split uses a different seed and 4 phrasing/format variants never seen in dev, but it shares the scenario families. High test scores therefore measure *consistency with the contract on known scenario families*, not performance on real claims.
-- **The image modality in the decision pipeline reads SVG illustrations** (the red damage overlay geometry and the embedded labels). That is a deterministic adapter for synthetic drawings, not computer vision. Real photos go through an optional backend (CLIP / moondream) that we measured on VehiDE (`results/experiments/vision_vehide.json`). It is **not accurate enough to decide**: it can only flag images for review.
+- **The image modality in the decision pipeline reads SVG illustrations** (the red damage overlay geometry and the embedded labels). That is a deterministic adapter for synthetic drawings, not computer vision. Real photos go through an optional backend (CLIP / moondream) that we measured on VehiDE (`results/experiments/vision_vehide.json`). It is **not accurate enough to decide**: CLIP gets the damage type right 34 % of the time (vs 25 % majority baseline), YOLO-World localises damage in 28 % of photos, and moondream on CPU fails on 36 % of calls. It can only flag images for review.
 - **Fraud labels are scenario labels** (injected contradictions), not real fraud. The tabular experiment on the Kaggle dataset shows what a real fraud signal looks like: ROC-AUC about 0.83, but precision about 0.19 at a 0.5 threshold. Most flagged claims would be honest, which is why a score only routes a claim to a human.
 - **The contract is 5 clauses.** Retrieval on 5 clauses is easy. The retrieval experiment uses 30 paraphrased FR/EN queries, but a real policy with cross-references, amendments and negations would need clause-graph handling.
 
@@ -14,6 +14,7 @@
 - Severity from a drawing is the overlay area ratio; severity from text is a keyword list.
 - Scanned PDFs need the `tesseract` binary. Without it they are reported as `low_quality` and sent to human review.
 - Audio declarations are not processed (an intake warning is raised).
+- The optional LLM rewording is fact-checked (ids, amounts, dates) but not meaning-checked: in our run qwen2.5:3b turned "Sinistre" into "Signal" once. This is why it is off by default.
 
 ## Operational limits
 

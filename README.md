@@ -58,8 +58,8 @@ Technical choices: [docs/ADR.md](docs/ADR.md) · Limits: [docs/LIMITATIONS.md](d
 | --- | --- |
 | Tabular fraud, Kaggle `vehicle-claim-fraud-detection` (15 420 claims, 6 % fraud) | LightGBM ROC-AUC 0.83, PR-AUC 0.25 (logistic baseline 0.79 / 0.14). At threshold 0.5: precision **0.19**, recall 0.48, so 81 % of flagged claims are honest. That supports "a score routes to a human, never decides". A claim 8–15 days after policy start shows 2.4× the base fraud rate, which supports our weak 0.10 weight. |
 | Local LLM wording, `qwen2.5:3b` via Ollama (16 claims) | 100 % of rewrites passed the citation validator; 20 s/claim mean on CPU, about 400 tokens. Found 1 meaning drift ("Sinistre" → "Signal") that no validator catches, and a validator gap (a rewrite dropping all references would have passed), now fixed and tested. LLM stays **off** by default. |
-| Contract retrieval: BM25 vs dense vs hybrid vs reranker (30 FR/EN queries) | see `retrieval.json` |
-| Vision on VehiDE photos: quality gate, CLIP zero-shot, moondream, YOLO-World zero-shot | see `vision_vehide.json` |
+| Contract retrieval, 30 paraphrased FR/EN queries | recall@1 / MRR: BM25 0.67 / 0.80 · bge-small 0.73 / 0.83 · e5-small 0.67 / 0.81 · hybrid BM25+e5 (RRF) 0.77 / 0.85 · **hybrid + bge-reranker 0.87 / 0.91** (321 ms/query). In the pipeline, hybrid+rerank gives the same 100 % as BM25 on dev but p95 2.2 s vs 37 ms, so **BM25 stays the default** (queries are built from claim facts); the reranker is kept for free-text use. |
+| Vision on VehiDE photos (120 val images, 7 damage classes, majority-class baseline 0.25) | quality gate passes 100 % of real photos; **CLIP** zero-shot: damage recall 0.72, type top-1 0.34 / top-3 0.63, 0.46 s; **moondream** (Ollama, CPU): 9/25 calls failed (timeout / HTTP 500), type acc 0.13, 33 s; **YOLO-World** zero-shot: localisation hit rate (IoU ≥ 0.3) 0.28, 0.3 s. Zero-shot is **not reliable enough to decide**, so photos can only flag a claim for review and fine-tuning (Colab notebook) is required. |
 | YOLO fine-tuned on VehiDE (Colab GPU) | `notebooks/train_yolo_vehide_colab.ipynb` → `yolo_vehide_colab.json` |
 
 ## Error states (all covered by tests)
