@@ -18,7 +18,7 @@
 
 ## Operational limits
 
-- Latency: about 10–30 ms per claim offline (CPU). The optional local LLM adds several seconds per claim (see `results/experiments/llm_explanations.json`).
+- Latency: about 10–30 ms per claim offline (CPU). The optional local LLM adds about 20 s per claim on CPU (qwen2.5:3b) (see `results/experiments/llm_explanations.json`).
 - Cost: €0 per claim; no external API. A hosted LLM would add token costs. Tokens per claim are measured in the LLM experiment.
 - No persistence besides JSON files (`results/runs/`, `results/reviews.jsonl`). No authentication on the demo portal.
 
