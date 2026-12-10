@@ -21,6 +21,8 @@ def _load(split: str) -> tuple[Path, list[dict]]:
         labels = json.loads((SYNTHETIC_DIR / "expected-results.json").read_text(encoding="utf-8"))
         return SYNTHETIC_DIR / "claims.json", labels
     d = DATA_DIR / "generated" / split
+    if not d.exists():  # e.g. data/blind (hand-written by the teammate, never seen by the rule author)
+        d = DATA_DIR / split
     return d / "claims.json", json.loads((d / "labels.json").read_text(encoding="utf-8"))
 
 

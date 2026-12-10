@@ -23,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--out", default=str(REPO_ROOT / "results" / "runs"))
     run.add_argument("--quiet", action="store_true")
     ev = sub.add_parser("eval", help="run the evaluation bench")
-    ev.add_argument("--split", default="reference", choices=["reference", "dev", "test"])
+    ev.add_argument("--split", default="reference", choices=["reference", "dev", "test", "blind"])
     ev.add_argument("--out", default=None)
     args = parser.parse_args(argv)
 
