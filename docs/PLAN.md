@@ -1,6 +1,6 @@
-# VeriClaim — Team E30 Sprint Plan
+# VeriClaim — Team E30 Plan (5-hour build)
 
-> Hackathon window (Moroccan time): **Wed Dec 9 12:00 → Fri Dec 11 12:00**. This plan starts **Thu Dec 10 ~19:30**, leaving about **16 h**.
+> Hackathon window (Moroccan time): **Wed Dec 9 12:00 → Fri Dec 11 12:00**. **Development budget: 5 h, Thu 19:30 → 00:30.** Friday morning is for slides and rehearsal only.
 > Task tracking: [CHECKPOINTS.md](CHECKPOINTS.md).
 > **A** = `ismailsoud` (fork owner, integrator, pushes to the central repo) · **B** = `KkiRri-Socket`
 
@@ -10,14 +10,14 @@
 
 | Fact | Consequence |
 | --- | --- |
-| ~16 h left, including the night | Walking skeleton first, then harden. No model training. |
-| No GPU, 16 GB RAM, Ollama 0.3.9 not running | The **default path is deterministic and offline**. LLM features (explanation wording) are an optional extra with a fallback. No vision LLM, no YOLO training. |
+| 5 h of development | Walking skeleton first (2 h), then evaluation and docs. No model training, no LLM. Cut anything that overruns its slot. |
+| No GPU, 16 GB RAM, Ollama 0.3.9 not running | The **default path is deterministic and offline**. No LLM in the build (template explanations). No vision model, no YOLO training. |
 | No `gh` CLI | Pull requests are opened in the GitHub web UI (or install it: `winget install GitHub.cli`). |
 | Organiser email: "push your team branch **regularly**" | Push to central `team-e30` at the end of **every** sprint, not only at the end. |
 | Grading rewards measured results on unseen cases (15 pts) | Our own generated **test split**, frozen before tuning ends. |
 
-**Scope = "Intermediate", complete and measured, plus the cheap Advanced items** (blind arbiter + test, 3-level citation validator, perturbation bench, Streamlit review portal).
-**Out of scope:** audio, YOLO/VehiDE training, Supabase, Langfuse, Next.js. These go in the limitations and "next steps".
+**Scope = "Intermediate", complete and measured, plus the cheap Advanced items** (blind arbiter + test, citation existence + amount-support checks, small perturbation suite, one-page Streamlit demo).
+**Out of scope:** LLM, dense retrieval/reranker, audio, YOLO/VehiDE, FastAPI, Supabase, Langfuse, Next.js. These go in the limitations and "next steps".
 
 ---
 
@@ -63,7 +63,7 @@ The same rules must also work on the generated test split; tuning only on these 
 | --- | --- | --- |
 | `data/synthetic-dataset` (4 cases, policies, contract C-01..C-05) | reference tests + RAG corpus | yes |
 | `data/sample-claim` (3 SVG images, estimate txt) | demo, attachments of the 4 cases | yes |
-| **Generated cases** (`scripts/generate_cases.py`, seeded) | **dev** split (seed 1, ~40 cases) for tuning; **test** split (seed 2, ~100 cases) **frozen at the end of Sprint 2** with its SHA-256 in `results/test-split.sha256` | yes (all synthetic, small) |
+| **Generated cases** (`scripts/generate_cases.py`, seeded) | **dev** split (seed 1, 20 cases) for tuning; **test** split (seed 2, 60 cases) **frozen as soon as it is generated (S2)** with its SHA-256 in `results/test-split.sha256` | yes (all synthetic, small) |
 | Generated attachments: SVGs templated from the samples (zone/severity/no-damage variants), estimate txt + PDF (reportlab), degraded files (blank PDF, corrupt bytes, empty image, `.exe`) | multimodal + error-state tests | yes (small) |
 | VehiDE (Kaggle, Apache 2.0, 2.35 GB) | **stretch only**: show the image agent interface on real photos; cite it in the limitations | no, gitignored |
 
@@ -91,16 +91,15 @@ vericlaim/
     form_agent.py       → ev-form-*  (incident date, type, declared amount, description, declared_at)
     document_agent.py   txt/PDF (pypdf) → ev-pdf-* (amount, date, zone) | blank → low_quality | corrupt → extraction_failed
     image_agent.py      SVG backend (title/desc/red-zone geometry) → ev-image-* (damage_present, zone, severity); png/jpg → low_quality check + "unsupported backend" state
-    contract_agent.py   BM25 over clauses (+ bge-small if time) → ev-contract-c-0x ; policy facts → ev-policy-*
+    contract_agent.py   BM25 over clauses → ev-contract-c-0x ; policy facts → ev-policy-*
     consistency_agent.py cross-modal checks → consistency{status, issues}
     fraud_agent.py      weighted signals citing evidence ids → fraud{score, signals}
     arbiter.py          EvidenceStore ONLY → Decision (ADR-001 rules)
-    letter_writer.py    template letter (+ optional LLM wording, validated)
+    letter_writer.py    template letter
   citations.py          3-level validator
   orchestrator.py       static graph, specialists in a thread pool, every failure → explicit state, JSONL trace
-  llm.py                optional (Ollama via LiteLLM); VERICLAIM_OFFLINE=1 disables it
   cli.py                python -m vericlaim run <claim.json> | eval --split dev|test
-ui/app.py               Streamlit: claim → specialist outputs → EvidenceStore → decision + citations → letter → review queue → metrics tab
+ui/app.py               one Streamlit page: claim → EvidenceStore → decision + citations + fraud signals → letter → "send to review" button
 scripts/generate_cases.py, scripts/run_eval.py
 eval/metrics.py, eval/perturb.py, eval/report.py
 tests/                  test_contracts, test_reference_cases, test_perturbations, test_blind_arbiter, test_citations, unit tests
@@ -108,7 +107,7 @@ results/                example-decision.json, metrics.json, eval-report.md, tes
 docs/                   PLAN.md, CHECKPOINTS.md, ADR.md, LIMITATIONS.md
 ```
 
-**Contracts (frozen in Sprint 0; a change needs both A and B to agree):**
+**Contracts (frozen in S0; a change needs both A and B to agree):**
 
 - `Evidence`: `evidence_id` (`^ev-[a-z0-9-]+$`), `source_type ∈ {form,image,pdf,audio,contract}`, `source_ref`, `claim`, `confidence`, `attributes`. Kept compatible with `contracts/evidence-store.schema.json` (enforced by a test).
 - `AgentResult`: `agent, status ∈ {ok, low_quality, extraction_failed, invalid_input, error}, evidences, errors, latency_ms`.
@@ -123,9 +122,9 @@ docs/                   PLAN.md, CHECKPOINTS.md, ADR.md, LIMITATIONS.md
 2. *Support*: numbers and dates in the explanation match the cited evidence attributes, and the decision type has its required evidence.
 3. *Relevance*: the clause was retrieved for this claim and its type fits the decision.
 
-If a check fails: regenerate (max 2), then the `citation_invalid` state and human_review. A mock LLM that invents an id proves this path.
+Levels 1–2 are built; level 3 is a next step. Any failure gives the `citation_invalid` state and human_review, and a test with an invented id proves this path.
 
-**Deterministic vs probabilistic:** orchestration, decision order, thresholds, amounts and citation checks are code. Retrieval ranking and optional LLM wording are probabilistic.
+**Deterministic vs probabilistic:** orchestration, decision order, thresholds, amounts and citation checks are code. BM25 retrieval ranking and the image/document extraction confidences are the probabilistic parts. An LLM would only add wording, which is why it was cut.
 
 ---
 
@@ -136,7 +135,7 @@ If a check fails: regenerate (max 2), then the `citation_invalid` state and huma
 - unit tests (dates, regexes, chunking, signals)
 - contract test against the JSON schema
 - the 4 reference cases (decision, route, risk, required clauses ⊆ citations, 1550 €)
-- perturbations: drop attachment, shift date, inflate amount, blank or corrupt PDF, unsupported ext, malformed JSON, LLM down, mock LLM inventing a citation
+- perturbations: drop attachment, shift date, inflate amount, blank or corrupt PDF, malformed JSON, invented citation
 - blind arbiter
 - `eval --split dev` runs end to end
 
@@ -153,7 +152,7 @@ All tests run in CI with `VERICLAIM_OFFLINE=1`.
 - latency mean/p95 per claim and per agent
 - failure rate per agent
 - perturbation robustness % per type
-- cost: €0 offline; tokens × provider price if the LLM is used
+- cost: €0 (fully local, no API)
 
 **Honesty rules:** tune on dev only, run test once per release candidate, never say "fraud". The wording is "risk signals → fraud review". Limits go in `docs/LIMITATIONS.md`.
 
@@ -162,7 +161,7 @@ All tests run in CI with `VERICLAIM_OFFLINE=1`.
 ## 7. Git workflow
 
 ```text
-BendaoudHamza/Hackathon_src  (upstream, central)  ← branch team-e30, pushed by A after each sprint gate
+BendaoudHamza/Hackathon_src  (upstream, central)  ← branch team-e30, pushed by A after each gate
           ▲  git push upstream team-e30
 ismailsoud/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge  (origin, fork)  ← team-e30 = integration branch
           ▲  Pull Requests (CI green; the other member glances at it when awake)
@@ -192,9 +191,9 @@ git push -u origin feat/s1-document-agent
 ```
 
 - Edit only your own modules. `schemas.py` changes need agreement from both, posted in the team chat.
-- Merge with squash once CI is green. Don't wait for a review at 2 am; the sprint gate is the real validation.
+- Merge with squash once CI is green. Don't wait for a review; the gate is the real validation.
 
-**Sprint gate → central push (A only):**
+**Gate → central push (A only), at ~21:50, ~23:20 and ~00:30:**
 
 - [ ] CI green on `origin/team-e30`; the 4 reference tests pass (plus perturbations and blind test from S2)
 - [ ] `results/example-decision.json` (and `metrics.json` from S2) regenerated from this commit
@@ -208,12 +207,12 @@ git push -u origin feat/s1-document-agent
 
 | Risk | Mitigation |
 | --- | --- |
-| Running out of time | Sprint 1 already gives a submittable prototype pushed to central at about 23:30. Code freeze at 11:00 Fri. |
+| Running out of time | S1 already gives a submittable prototype pushed to central at about 21:50. No new code on Friday morning. |
 | Overfitting the 4 cases | The decision order is justified by the contract clauses; the frozen test split is generated with a different seed |
 | Integration conflicts | Contract-first (S0), module ownership, small PRs, CI from S0 |
-| LLM unavailable or slow on CPU | Offline mode is the product; the LLM is optional wording with a validated fallback |
+| A slot overruns | Cut the task (see the cut list in CHECKPOINTS.md); never push the schedule back |
 | Pushing something forbidden to central | `.gitignore` in S0, `ls-files` scan at every gate, only A pushes upstream |
-| Fatigue errors overnight | Sleep block 02:30–07:30; S3 starts by re-running the full test suite |
+| Last-minute breakage | Friday morning: fresh pull + tests before the final check, fixes only |
 
 ---
 
