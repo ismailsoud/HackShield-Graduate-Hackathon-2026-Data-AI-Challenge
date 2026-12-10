@@ -2,6 +2,8 @@
 
 - clip      : zero-shot CLIP (openai/clip-vit-base-patch32) - damage present + damage type
 - moondream : small local VLM through Ollama, JSON answer
+- yolo      : YOLO detector fine-tuned on VehiDE in Colab
+              (notebooks/train_yolo_vehide_colab.ipynb -> models/vehide-yolo.pt)
 
 Both return the same dict as the SVG backend plus `confidence`. Measured on
 VehiDE in experiments/vision_vehide.py; NOT used by the default pipeline.
@@ -86,7 +88,46 @@ def classify_moondream(path: Path) -> dict:
     }
 
 
+@lru_cache(maxsize=1)
+def _yolo():
+    from ultralytics import YOLO
+
+    from vericlaim import REPO_ROOT
+
+    weights = Path(os.getenv("VERICLAIM_YOLO_WEIGHTS", REPO_ROOT / "models" / "vehide-yolo.pt"))
+    if not weights.exists():
+        raise FileNotFoundError(f"{weights} missing - train it with notebooks/train_yolo_vehide_colab.ipynb")
+    return YOLO(str(weights))
+
+
+def classify_yolo(path: Path, conf: float = 0.25) -> dict:
+    res = _yolo().predict(str(path), conf=conf, verbose=False)[0]
+    h, w = res.orig_shape
+    boxes = res.boxes
+    n = 0 if boxes is None else len(boxes)
+    types, area, best = [], 0.0, 0.0
+    for i in range(n):
+        x0, y0, x1, y1 = boxes.xyxy[i].tolist()
+        area += (x1 - x0) * (y1 - y0)
+        types.append(res.names[int(boxes.cls[i])])
+        best = max(best, float(boxes.conf[i]))
+    ratio = area / (w * h) if w and h else 0.0
+    severity = "none" if not n else "minor" if ratio < 0.02 else "moderate" if ratio < 0.12 else "severe"
+    return {
+        "damage_present": n > 0,
+        "zones": [],
+        "severity": severity,
+        "damage_types": sorted(set(types)),
+        "n_detections": n,
+        "damage_area_ratio": round(ratio, 4),
+        "backend": "yolo",
+        "confidence": round(best if n else 0.5, 3),
+    }
+
+
 def classify(path: Path, backend: str = "clip") -> dict:
+    if backend == "yolo":
+        return classify_yolo(path)
     if backend == "clip":
         return classify_clip(path)
     if backend == "moondream":
