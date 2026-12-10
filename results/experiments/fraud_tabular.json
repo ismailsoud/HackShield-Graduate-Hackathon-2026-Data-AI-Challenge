@@ -1,0 +1,102 @@
+{
+  "dataset": "kaggle shivamb/vehicle-claim-fraud-detection (CC0)",
+  "rows": 15420,
+  "fraud_rate": 0.0599,
+  "split": "stratified 75/25, seed 42",
+  "train_s": 6.39,
+  "lightgbm": {
+    "roc_auc": 0.827,
+    "pr_auc": 0.253,
+    "thr_0.5": {
+      "precision": 0.19,
+      "recall": 0.476,
+      "f1": 0.272,
+      "confusion": {
+        "tn": 3156,
+        "fp": 468,
+        "fn": 121,
+        "tp": 110
+      },
+      "review_rate": 0.15
+    },
+    "thr_0.7": {
+      "precision": 0.272,
+      "recall": 0.19,
+      "f1": 0.224,
+      "confusion": {
+        "tn": 3506,
+        "fp": 118,
+        "fn": 187,
+        "tp": 44
+      },
+      "review_rate": 0.042
+    },
+    "thr_0.85": {
+      "precision": 0.737,
+      "recall": 0.061,
+      "f1": 0.112,
+      "confusion": {
+        "tn": 3619,
+        "fp": 5,
+        "fn": 217,
+        "tp": 14
+      },
+      "review_rate": 0.005
+    },
+    "top_features_gain": [
+      [
+        "BasePolicy",
+        36285.1
+      ],
+      [
+        "Fault",
+        31680.9
+      ],
+      [
+        "Age",
+        23291.1
+      ],
+      [
+        "RepNumber",
+        14623.8
+      ],
+      [
+        "AddressChange_Claim",
+        13761.3
+      ],
+      [
+        "Year",
+        8950.5
+      ],
+      [
+        "Month",
+        8057.2
+      ],
+      [
+        "MonthClaimed",
+        7479.9
+      ]
+    ]
+  },
+  "logreg_baseline": {
+    "roc_auc": 0.788,
+    "pr_auc": 0.143
+  },
+  "signal_lift": {
+    "Days_Policy_Accident in ['1 to 7', '8 to 15']": {
+      "n": 69,
+      "fraud_rate": 0.087,
+      "lift_vs_base": 1.45
+    },
+    "Days_Policy_Claim in ['8 to 15', '15 to 30']": {
+      "n": 77,
+      "fraud_rate": 0.117,
+      "lift_vs_base": 1.95
+    },
+    "AddressChange_Claim in ['under 6 months', '1 year']": {
+      "n": 174,
+      "fraud_rate": 0.08,
+      "lift_vs_base": 1.34
+    }
+  }
+}

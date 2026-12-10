@@ -72,9 +72,12 @@ class Retriever:
     # -- dense ---------------------------------------------------------------
     def _dense_scores(self, query: str) -> list[float]:
         model = _embedder()
+        e5 = "e5" in os.getenv("VERICLAIM_EMBEDDER", "")
         if self._emb is None:
-            self._emb = model.encode([c.title + ". " + c.text for c in self.clauses], normalize_embeddings=True)
-        q = model.encode(["Represent this sentence for searching relevant passages: " + query], normalize_embeddings=True)
+            docs = [("passage: " if e5 else "") + c.title + ". " + c.text for c in self.clauses]
+            self._emb = model.encode(docs, normalize_embeddings=True)
+        prefix = "query: " if e5 else "Represent this sentence for searching relevant passages: "
+        q = model.encode([prefix + query], normalize_embeddings=True)
         return (self._emb @ q[0]).tolist()
 
     def search(self, query: str, k: int = 3) -> list[tuple[Clause, float]]:
