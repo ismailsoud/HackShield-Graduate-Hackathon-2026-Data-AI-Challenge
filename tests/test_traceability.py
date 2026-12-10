@@ -98,3 +98,9 @@ def test_llm_down_keeps_template(reference_results):
 def test_pipeline_output_passes_validator(reference_results, cid):
     res = reference_results[cid]
     assert validate(res.decision, res.store, CONTRACT_IDS).valid
+
+
+def test_llm_dropping_references_is_rejected(reference_results):
+    res = reference_results["CLM-SYN-001"]
+    d, out = rewrite(res.decision, res.store, CONTRACT_IDS, fn=lambda p: "Votre sinistre est couvert, montant 1550 EUR.")
+    assert not out.used and any("not referenced" in r for r in out.rejected)

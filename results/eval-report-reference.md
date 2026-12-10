@@ -12,7 +12,7 @@
 | eligible_amount_exact | None |
 | expected_state_detected | None |
 | cost_eur_per_claim | 0.0 |
-| latency mean / p95 (ms) | 7.6 / 12.1 |
+| latency mean / p95 (ms) | 6.1 / 8.7 |
 
 ## Route confusion (rows = expected, cols = predicted)
 
@@ -47,13 +47,13 @@ Fraud score histogram: 0.0: 3, 0.7: 1
 
 | step | mean | p95 |
 | --- | ---: | ---: |
-| intake | 1.06 | 1.73 |
-| form | 0.54 | 1.43 |
-| document | 3.34 | 5.95 |
-| image | 2.98 | 4.61 |
-| contract | 2.07 | 2.42 |
-| fraud | 0.2 | 0.28 |
-| arbiter | 0.78 | 1.01 |
+| intake | 0.67 | 0.95 |
+| form | 0.49 | 1.13 |
+| document | 2.31 | 3.78 |
+| image | 2.88 | 4.26 |
+| contract | 1.91 | 2.45 |
+| fraud | 0.18 | 0.23 |
+| arbiter | 0.64 | 0.73 |
 | citations | 0 | 0 |
 
 ## End-to-end accuracy by scenario

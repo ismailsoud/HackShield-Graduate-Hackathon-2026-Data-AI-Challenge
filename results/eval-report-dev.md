@@ -12,7 +12,7 @@
 | eligible_amount_exact | 1.0 |
 | expected_state_detected | 1.0 |
 | cost_eur_per_claim | 0.0 |
-| latency mean / p95 (ms) | 14.5 / 28.9 |
+| latency mean / p95 (ms) | 13.2 / 36.8 |
 
 ## Route confusion (rows = expected, cols = predicted)
 
@@ -47,13 +47,13 @@ Fraud score histogram: 0.0: 19, 0.1: 3, 0.3: 3, 0.4: 4, 0.5: 1
 
 | step | mean | p95 |
 | --- | ---: | ---: |
-| intake | 1.12 | 1.71 |
-| form | 0.29 | 0.79 |
-| document | 11.25 | 25.88 |
-| image | 3.53 | 5.23 |
-| contract | 1.98 | 2.67 |
-| fraud | 0.15 | 0.19 |
-| arbiter | 0.86 | 1.16 |
+| intake | 0.74 | 0.93 |
+| form | 0.22 | 0.49 |
+| document | 9.07 | 20.89 |
+| image | 5.02 | 11.62 |
+| contract | 2.05 | 2.71 |
+| fraud | 0.17 | 0.24 |
+| arbiter | 0.78 | 1.13 |
 | citations | 0 | 0 |
 
 Non-ok status rate per agent: document 0.067, intake 0.067, contract 0.033

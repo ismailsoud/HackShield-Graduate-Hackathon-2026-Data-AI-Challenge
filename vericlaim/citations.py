@@ -80,6 +80,10 @@ def validate(decision: Decision, store: EvidenceStore, contract_ids: set[str]) -
         for tok in (t.strip() for t in group.split(",")):
             if (tok.startswith("ev-") or CLAUSE.match(tok)) and tok not in cited:
                 r.fail(2, f"explanation references {tok} but it is not cited")
+    referenced = {t.strip() for g in BRACKET.findall(decision.explanation) for t in g.split(",")}
+    for c in cited:
+        if CLAUSE.match(c) and c not in referenced:
+            r.fail(2, f"clause {c} is cited but not referenced in the explanation")
     nums: set[float] = set()
     texts: list[str] = []
     cited_ev = [store.get(c) for c in cited if not CLAUSE.match(c)]

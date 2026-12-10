@@ -1,0 +1,42 @@
+{
+  "summary": {
+    "ollama/qwen2.5:3b": {
+      "n": 16,
+      "valid_first_try": 1.0,
+      "valid_after_retries": 1.0,
+      "fallback_to_template": 0.0,
+      "rejections_total": 0,
+      "latency_ms_mean": 19749.3,
+      "latency_ms_p95": 39016.1,
+      "tokens_mean": 403.3,
+      "errors": [],
+      "example_rejections": []
+    }
+  },
+  "samples": [
+    {
+      "model": "ollama/qwen2.5:3b",
+      "claim_id": "CLM-SYN-001",
+      "template": "Sinistre 'collision' du 2026-11-17 survenu pendant la periode de validite [ev-form-incident-date, ev-policy-period], dommage constate [ev-image-damage-left-side] et coherent avec la declaration: couvert selon C-01 [C-01]. Montant eligible = devis 1850 EUR [ev-pdf-estimate-amount] moins franchise 300 EUR [ev-policy-deductible] = 1550 EUR (C-05) [C-05].",
+      "llm": "Signal 'collision' du 2026-11-17 survenu pendant la période de validité [ev-form-incident-date, ev-policy-period], dommage constaté [ev-image-damage-left-side] et cohérent avec la déclaration : couvert selon C-01 [C-01]. Montant éligible est le devis de 1850 EUR [ev-pdf-estimate-amount] moins la franchise de 300 EUR [ev-policy-deductible], ce qui donne un total de 1550 EUR (C-05) [C-05]."
+    },
+    {
+      "model": "ollama/qwen2.5:3b",
+      "claim_id": "CLM-SYN-002",
+      "template": "Preuves insuffisantes: photo montrant le dommage, devis de reparation lisible [ev-form-attachments]. Selon la clause C-03, une preuve manquante ne prouve pas une fraude mais impose une revue humaine [C-03].",
+      "llm": "Preuves insuffisantes: photo montrant le dommage et un devis de réparation lisible [ev-form-attachments]. Selon la clause C-03, une preuve manquante ne constitue pas une preuve de fraude mais nécessite une revue humaine [C-03]."
+    },
+    {
+      "model": "ollama/qwen2.5:3b",
+      "claim_id": "CLM-SYN-003",
+      "template": "Contradictions materielles detectees (score de risque 0.79): le devis (2026-11-18) est anterieur a la date du sinistre (2026-11-25) [ev-pdf-estimate-date, ev-form-incident-date]; montant declare 9800 EUR vs devis 1850 EUR (x5.3) [ev-form-declared-amount, ev-pdf-estimate-amount]; gravite declaree 'severe' vs gravite observee 'moderate' [ev-form-description, ev-image-damage-left-side]. La clause C-04 impose une revue fraude; un signal n'est pas une preuve de fraude [C-04]. La couverture C-01 ne peut etre confirmee tant que la coherence n'est pas etablie [C-01].",
+      "llm": "Contradictions matérielles détectées (score de risque 0.79): le devis du 2026-11-18 est antérieur à la date du sinistre du 2026-11-25 [ev-pdf-estimate-date, ev-form-incident-date]. Le montant déclaré de 9800 EUR est plus élevé que le devis de 1850 EUR (cinq fois plus) [ev-form-declared-amount, ev-pdf-estimate-amount]. La gravité déclarée comme 'grave' ne correspond pas à la gravité observée comme 'modérée' sur l'image [ev-form-description, ev-image-damage-left-side]. La clause C-04 exige une revue frauduleuse; un signal n'est pas une preuve de fraude [C-04]. La couverture C-01 ne peut être confirmée tant que la cohérence entre le devis et l'incident est établie [C-01]."
+    },
+    {
+      "model": "ollama/qwen2.5:3b",
+      "claim_id": "CLM-SYN-004",
+      "template": "Le sinistre declare est de type 'mechanical_failure' [ev-form-incident-type], exclu par la clause C-02 [C-02]. La garantie demandee n'est donc pas due [ev-contract-applicability].",
+      "llm": "Le sinistre déclaré est de type 'mechanical_failure' [ev-form-incident-type], exclu par la clause C-02 [C-02]. La garantie demandée n'est donc pas due [ev-contract-applicability]."
+    }
+  ]
+}
