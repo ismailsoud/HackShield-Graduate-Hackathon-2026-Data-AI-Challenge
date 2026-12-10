@@ -1,0 +1,153 @@
+{
+  "split": "dev",
+  "n": 30,
+  "decision_accuracy": 1.0,
+  "route_accuracy": 1.0,
+  "required_clause_recall": 1.0,
+  "end_to_end_accuracy": 1.0,
+  "risk_accuracy_3class": 1.0,
+  "abstention_rate": 0.533,
+  "invalid_citation_rate": 0.0,
+  "route_confusion": {
+    "automatic": {
+      "automatic": 14,
+      "human_review": 0,
+      "fraud_review": 0
+    },
+    "human_review": {
+      "automatic": 0,
+      "human_review": 8,
+      "fraud_review": 0
+    },
+    "fraud_review": {
+      "automatic": 0,
+      "human_review": 0,
+      "fraud_review": 8
+    }
+  },
+  "route_prf": {
+    "automatic": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 14,
+      "fp": 0,
+      "fn": 0
+    },
+    "human_review": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "fraud_review": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "fraud_review": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+  },
+  "fraud_score_hist": {
+    "0.0": 19,
+    "0.4": 4,
+    "0.3": 3,
+    "0.1": 3,
+    "0.5": 1
+  },
+  "eligible_amount_exact": 1.0,
+  "expected_state_detected": 1.0,
+  "extraction": {
+    "estimate_amount_exact": [
+      1.0,
+      26
+    ],
+    "estimate_date_exact": [
+      1.0,
+      26
+    ],
+    "image_damage_present": [
+      1.0,
+      29
+    ],
+    "image_zone": [
+      1.0,
+      28
+    ]
+  },
+  "latency_ms": {
+    "mean": 14.5,
+    "p95": 28.9,
+    "max": 204.1
+  },
+  "agent_latency_ms": {
+    "intake": {
+      "mean": 1.12,
+      "p95": 1.71
+    },
+    "form": {
+      "mean": 0.29,
+      "p95": 0.79
+    },
+    "document": {
+      "mean": 11.25,
+      "p95": 25.88
+    },
+    "image": {
+      "mean": 3.53,
+      "p95": 5.23
+    },
+    "contract": {
+      "mean": 1.98,
+      "p95": 2.67
+    },
+    "fraud": {
+      "mean": 0.15,
+      "p95": 0.19
+    },
+    "arbiter": {
+      "mean": 0.86,
+      "p95": 1.16
+    },
+    "citations": {
+      "mean": 0,
+      "p95": 0
+    }
+  },
+  "agent_non_ok_rate": {
+    "document": 0.067,
+    "intake": 0.067,
+    "contract": 0.033
+  },
+  "by_scenario": {
+    "amount_inflated": "1/1",
+    "blank_pdf": "2/2",
+    "clean_covered": "5/5",
+    "coverage_absent": "1/1",
+    "date_and_amount": "1/1",
+    "estimate_before_incident": "3/3",
+    "image_no_damage": "1/1",
+    "late_declaration": "3/3",
+    "mechanical_failure": "2/2",
+    "missing_estimate": "2/2",
+    "missing_image": "1/1",
+    "out_of_period": "3/3",
+    "severity_only_mismatch": "1/1",
+    "unknown_policy": "1/1",
+    "unsupported_file": "1/1",
+    "zone_mismatch": "2/2"
+  },
+  "cost_eur_per_claim": 0.0,
+  "errors": []
+}

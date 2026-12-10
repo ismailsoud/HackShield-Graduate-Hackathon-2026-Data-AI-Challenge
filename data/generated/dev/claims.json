@@ -1,0 +1,480 @@
+[
+  {
+    "claim_id": "CLM-GEN-DEV-001",
+    "policy_id": "POL-GEN-DEV-001",
+    "declared_at": "2026-06-26T09:00:00Z",
+    "incident": {
+      "date": "2026-06-26",
+      "type": "collision",
+      "description": "Choc avant au feu rouge."
+    },
+    "estimated_amount_eur": 3100.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-001-photo.svg",
+      "files/CLM-GEN-DEV-001-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-002",
+    "policy_id": "POL-GEN-DEV-002",
+    "declared_at": "2026-08-23T09:00:00Z",
+    "incident": {
+      "date": "2026-08-20",
+      "type": "collision",
+      "description": "Choc lateral droit lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 1500.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-002-photo.svg",
+      "files/CLM-GEN-DEV-002-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-003",
+    "policy_id": "POL-GEN-DEV-003",
+    "declared_at": "2026-02-13T09:00:00Z",
+    "incident": {
+      "date": "2026-02-10",
+      "type": "collision",
+      "description": "Choc lateral droit dans un parking public."
+    },
+    "estimated_amount_eur": 2920.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-003-photo.svg",
+      "files/CLM-GEN-DEV-003-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-004",
+    "policy_id": "POL-GEN-DEV-004",
+    "declared_at": "2026-07-25T09:00:00Z",
+    "incident": {
+      "date": "2026-07-21",
+      "type": "collision",
+      "description": "Choc arriere dans un parking public."
+    },
+    "estimated_amount_eur": 3730.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-004-photo.svg",
+      "files/CLM-GEN-DEV-004-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-005",
+    "policy_id": "POL-GEN-DEV-005",
+    "declared_at": "2026-12-02T09:00:00Z",
+    "incident": {
+      "date": "2026-11-28",
+      "type": "collision",
+      "description": "Dommages importants. Choc arriere a faible allure en ville."
+    },
+    "estimated_amount_eur": 4440.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-005-photo.svg",
+      "files/CLM-GEN-DEV-005-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-006",
+    "policy_id": "POL-GEN-DEV-006",
+    "declared_at": "2026-04-28T09:00:00Z",
+    "incident": {
+      "date": "2026-04-28",
+      "type": "collision",
+      "description": "Choc avant lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 4620.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-006-photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-007",
+    "policy_id": "POL-GEN-DEV-007",
+    "declared_at": "2026-06-19T09:00:00Z",
+    "incident": {
+      "date": "2026-06-18",
+      "type": "collision",
+      "description": "Major damage. Front impact at a traffic light."
+    },
+    "estimated_amount_eur": 3570.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-007-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-008",
+    "policy_id": "POL-GEN-DEV-008",
+    "declared_at": "2026-06-28T09:00:00Z",
+    "incident": {
+      "date": "2026-06-25",
+      "type": "collision",
+      "description": "Choc lateral gauche au feu rouge."
+    },
+    "estimated_amount_eur": 2450.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-008-photo.svg",
+      "files/CLM-GEN-DEV-008-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-009",
+    "policy_id": "POL-GEN-DEV-009",
+    "declared_at": "2026-10-15T09:00:00Z",
+    "incident": {
+      "date": "2026-10-14",
+      "type": "collision",
+      "description": "Dommages importants. Choc lateral gauche dans un parking public."
+    },
+    "estimated_amount_eur": 2860.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-009-photo.svg",
+      "files/CLM-GEN-DEV-009-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-010",
+    "policy_id": "POL-GEN-DEV-010",
+    "declared_at": "2026-09-21T09:00:00Z",
+    "incident": {
+      "date": "2026-09-17",
+      "type": "collision",
+      "description": "Choc lateral droit dans un parking public."
+    },
+    "estimated_amount_eur": 550.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-010-photo.svg",
+      "files/CLM-GEN-DEV-010-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-011",
+    "policy_id": "POL-GEN-DEV-011",
+    "declared_at": "2026-03-08T09:00:00Z",
+    "incident": {
+      "date": "2026-03-06",
+      "type": "collision",
+      "description": "Choc avant lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 5150.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-011-photo.svg",
+      "files/CLM-GEN-DEV-011-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-012",
+    "policy_id": "POL-GEN-DEV-012",
+    "declared_at": "2027-01-03T00:00:00Z",
+    "incident": {
+      "date": "2026-10-13",
+      "type": "collision",
+      "description": "Dommages importants. Choc arriere au feu rouge."
+    },
+    "estimated_amount_eur": 4250.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-012-photo.svg",
+      "files/CLM-GEN-DEV-012-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-013",
+    "policy_id": "POL-GEN-DEV-013",
+    "declared_at": "2026-08-21T09:00:00Z",
+    "incident": {
+      "date": "2026-08-19",
+      "type": "collision",
+      "description": "Impact on the right side at a traffic light."
+    },
+    "estimated_amount_eur": 1400.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-013-photo.svg",
+      "files/CLM-GEN-DEV-013-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-014",
+    "policy_id": "POL-GEN-DEV-014",
+    "declared_at": "2026-12-06T09:00:00Z",
+    "incident": {
+      "date": "2026-12-05",
+      "type": "mechanical_failure",
+      "description": "Panne moteur sans collision."
+    },
+    "estimated_amount_eur": 5000.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-014-photo.svg",
+      "files/CLM-GEN-DEV-014-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-015",
+    "policy_id": "POL-UNKNOWN-015",
+    "declared_at": "2026-06-07T09:00:00Z",
+    "incident": {
+      "date": "2026-06-05",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 2550.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-015-photo.svg",
+      "files/CLM-GEN-DEV-015-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-016",
+    "policy_id": "POL-GEN-DEV-016",
+    "declared_at": "2026-04-12T09:00:00Z",
+    "incident": {
+      "date": "2026-04-11",
+      "type": "collision",
+      "description": "Choc lateral droit lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 4210.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-016-photo.svg",
+      "files/CLM-GEN-DEV-016-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-017",
+    "policy_id": "POL-GEN-DEV-017",
+    "declared_at": "2026-03-28T09:00:00Z",
+    "incident": {
+      "date": "2026-03-25",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 1250.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-017-photo.svg",
+      "files/CLM-GEN-DEV-017-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-018",
+    "policy_id": "POL-GEN-DEV-018",
+    "declared_at": "2026-04-22T09:00:00Z",
+    "incident": {
+      "date": "2026-04-21",
+      "type": "collision",
+      "description": "Impact on the right side at a traffic light."
+    },
+    "estimated_amount_eur": 5420.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-018-photo.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-019",
+    "policy_id": "POL-GEN-DEV-019",
+    "declared_at": "2026-06-30T09:00:00Z",
+    "incident": {
+      "date": "2026-06-26",
+      "type": "collision",
+      "description": "Impact on the left side on a city street."
+    },
+    "estimated_amount_eur": 3250.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-019-photo.svg",
+      "files/CLM-GEN-DEV-019-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-020",
+    "policy_id": "POL-GEN-DEV-020",
+    "declared_at": "2026-06-08T09:00:00Z",
+    "incident": {
+      "date": "2026-06-07",
+      "type": "collision",
+      "description": "Major damage. Rear-end impact on a city street."
+    },
+    "estimated_amount_eur": 4300.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-020-photo.svg",
+      "files/CLM-GEN-DEV-020-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-021",
+    "policy_id": "POL-GEN-DEV-021",
+    "declared_at": "2026-07-02T09:00:00Z",
+    "incident": {
+      "date": "2026-07-02",
+      "type": "collision",
+      "description": "Impact on the left side while parking."
+    },
+    "estimated_amount_eur": 1550.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-021-photo.svg",
+      "files/CLM-GEN-DEV-021-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-022",
+    "policy_id": "POL-GEN-DEV-022",
+    "declared_at": "2026-06-16T09:00:00Z",
+    "incident": {
+      "date": "2026-06-12",
+      "type": "collision",
+      "description": "Front impact in a car park."
+    },
+    "estimated_amount_eur": 770.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-022-photo.svg",
+      "files/CLM-GEN-DEV-022-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-023",
+    "policy_id": "POL-GEN-DEV-023",
+    "declared_at": "2026-07-11T00:00:00Z",
+    "incident": {
+      "date": "2026-04-24",
+      "type": "collision",
+      "description": "Impact on the left side at a traffic light."
+    },
+    "estimated_amount_eur": 1600.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-023-photo.svg",
+      "files/CLM-GEN-DEV-023-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-024",
+    "policy_id": "POL-GEN-DEV-024",
+    "declared_at": "2026-02-13T09:00:00Z",
+    "incident": {
+      "date": "2026-02-11",
+      "type": "collision",
+      "description": "Rear-end impact in a car park."
+    },
+    "estimated_amount_eur": 5300.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-024-photo.svg",
+      "files/CLM-GEN-DEV-024-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-025",
+    "policy_id": "POL-GEN-DEV-025",
+    "declared_at": "2027-02-04T00:00:00Z",
+    "incident": {
+      "date": "2026-12-05",
+      "type": "collision",
+      "description": "Rear-end impact in a car park."
+    },
+    "estimated_amount_eur": 3850.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-025-photo.svg",
+      "files/CLM-GEN-DEV-025-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-026",
+    "policy_id": "POL-GEN-DEV-026",
+    "declared_at": "2026-03-31T09:00:00Z",
+    "incident": {
+      "date": "2026-03-29",
+      "type": "collision",
+      "description": "Major damage. Front impact while parking."
+    },
+    "estimated_amount_eur": 9690.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-026-photo.svg",
+      "files/CLM-GEN-DEV-026-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-027",
+    "policy_id": "POL-GEN-DEV-027",
+    "declared_at": "2026-10-12T09:00:00Z",
+    "incident": {
+      "date": "2026-10-09",
+      "type": "collision",
+      "description": "Front impact at a traffic light."
+    },
+    "estimated_amount_eur": 4380.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-027-photo.svg",
+      "files/CLM-GEN-DEV-027-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-028",
+    "policy_id": "POL-GEN-DEV-028",
+    "declared_at": "2026-03-07T09:00:00Z",
+    "incident": {
+      "date": "2026-03-03",
+      "type": "mechanical_failure",
+      "description": "Panne moteur sans collision."
+    },
+    "estimated_amount_eur": 2750.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-028-photo.svg",
+      "files/CLM-GEN-DEV-028-devis.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-029",
+    "policy_id": "POL-GEN-DEV-029",
+    "declared_at": "2026-07-08T09:00:00Z",
+    "incident": {
+      "date": "2026-07-08",
+      "type": "collision",
+      "description": "Choc avant lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 3650.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-029-photo.svg",
+      "files/CLM-GEN-DEV-029-devis.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-030",
+    "policy_id": "POL-GEN-DEV-030",
+    "declared_at": "2026-04-24T09:00:00Z",
+    "incident": {
+      "date": "2026-04-20",
+      "type": "collision",
+      "description": "Choc lateral droit lors d'une manoeuvre de stationnement."
+    },
+    "estimated_amount_eur": 650.0,
+    "attachments": [
+      "files/CLM-GEN-DEV-030-photo.svg",
+      "files/CLM-GEN-DEV-030-devis.txt",
+      "files/CLM-GEN-DEV-030-scan.exe"
+    ],
+    "reported_by": "policyholder"
+  }
+]

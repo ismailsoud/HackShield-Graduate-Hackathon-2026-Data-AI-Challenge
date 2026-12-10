@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <title>Synthetic damage illustration</title>
+  <desc>Generated synthetic vehicle view</desc>
+  <rect width="1200" height="700" fill="#eef2f5"/>
+  <path d="M170 460 L260 300 Q290 250 370 245 L790 245 Q875 250 935 325 L1030 460 Z" fill="#f7f8f9" stroke="#243746" stroke-width="12"/>
+  <circle cx="340" cy="470" r="72" fill="#243746"/><circle cx="865" cy="470" r="72" fill="#243746"/>
+  <rect x="960" y="300" width="180" height="120" fill="#dc4b4b" fill-opacity=".72"/>
+  <text x="55" y="80" font-size="34" fill="#243746">SYNTHETIC DATA</text>
+  <text x="55" y="125" font-size="24" fill="#425563">Damaged area: rear bumper</text>
+</svg>

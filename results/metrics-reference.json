@@ -1,0 +1,134 @@
+{
+  "split": "reference",
+  "n": 4,
+  "decision_accuracy": 1.0,
+  "route_accuracy": 1.0,
+  "required_clause_recall": 1.0,
+  "end_to_end_accuracy": 1.0,
+  "risk_accuracy_3class": 1.0,
+  "abstention_rate": 0.5,
+  "invalid_citation_rate": 0.0,
+  "route_confusion": {
+    "automatic": {
+      "automatic": 2,
+      "human_review": 0,
+      "fraud_review": 0
+    },
+    "human_review": {
+      "automatic": 0,
+      "human_review": 1,
+      "fraud_review": 0
+    },
+    "fraud_review": {
+      "automatic": 0,
+      "human_review": 0,
+      "fraud_review": 1
+    }
+  },
+  "route_prf": {
+    "automatic": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0
+    },
+    "human_review": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "fraud_review": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "fraud_review": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+  },
+  "fraud_score_hist": {
+    "0.0": 3,
+    "0.7": 1
+  },
+  "eligible_amount_exact": null,
+  "expected_state_detected": null,
+  "extraction": {
+    "estimate_amount_exact": [
+      null,
+      0
+    ],
+    "estimate_date_exact": [
+      null,
+      0
+    ],
+    "image_damage_present": [
+      null,
+      0
+    ],
+    "image_zone": [
+      null,
+      0
+    ]
+  },
+  "latency_ms": {
+    "mean": 7.6,
+    "p95": 12.1,
+    "max": 12.1
+  },
+  "agent_latency_ms": {
+    "intake": {
+      "mean": 1.06,
+      "p95": 1.73
+    },
+    "form": {
+      "mean": 0.54,
+      "p95": 1.43
+    },
+    "document": {
+      "mean": 3.34,
+      "p95": 5.95
+    },
+    "image": {
+      "mean": 2.98,
+      "p95": 4.61
+    },
+    "contract": {
+      "mean": 2.07,
+      "p95": 2.42
+    },
+    "fraud": {
+      "mean": 0.2,
+      "p95": 0.28
+    },
+    "arbiter": {
+      "mean": 0.78,
+      "p95": 1.01
+    },
+    "citations": {
+      "mean": 0,
+      "p95": 0
+    }
+  },
+  "agent_non_ok_rate": {},
+  "by_scenario": {
+    "CLM-SYN-001": "1/1",
+    "CLM-SYN-002": "1/1",
+    "CLM-SYN-003": "1/1",
+    "CLM-SYN-004": "1/1"
+  },
+  "cost_eur_per_claim": 0.0,
+  "errors": []
+}

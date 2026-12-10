@@ -1,0 +1,576 @@
+[
+  {
+    "claim_id": "CLM-GEN-DEV-001",
+    "scenario": "clean_covered",
+    "variant": null,
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": 1750.0,
+    "truth": {
+      "estimate_amount_eur": 2500.0,
+      "estimate_date": "2026-07-01",
+      "image_damage_present": true,
+      "image_zone": "front"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-002",
+    "scenario": "clean_covered",
+    "variant": null,
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": 1200.0,
+    "truth": {
+      "estimate_amount_eur": 1500.0,
+      "estimate_date": "2026-08-25",
+      "image_damage_present": true,
+      "image_zone": "right_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-003",
+    "scenario": "blank_pdf",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_state": "low_quality",
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "image_damage_present": true,
+      "image_zone": "right_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-004",
+    "scenario": "coverage_absent",
+    "variant": null,
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 3300.0,
+      "estimate_date": "2026-07-23",
+      "image_damage_present": true,
+      "image_zone": "rear"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-005",
+    "scenario": "estimate_before_incident",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-04"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 4250.0,
+      "estimate_date": "2026-11-08",
+      "image_damage_present": true,
+      "image_zone": "rear"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-006",
+    "scenario": "missing_estimate",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "image_damage_present": true,
+      "image_zone": "front"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-007",
+    "scenario": "missing_image",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 3700.0,
+      "estimate_date": "2026-06-20",
+      "image_damage_present": null,
+      "image_zone": null
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-008",
+    "scenario": "zone_mismatch",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-04"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 2450.0,
+      "estimate_date": "2026-06-30",
+      "image_damage_present": true,
+      "image_zone": "rear"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-009",
+    "scenario": "severity_only_mismatch",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-04"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 3150.0,
+      "estimate_date": "2026-10-18",
+      "image_damage_present": true,
+      "image_zone": "left_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-010",
+    "scenario": "out_of_period",
+    "variant": null,
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 550.0,
+      "estimate_date": "2026-09-22",
+      "image_damage_present": true,
+      "image_zone": "right_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-011",
+    "scenario": "blank_pdf",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_state": "low_quality",
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "image_damage_present": true,
+      "image_zone": "front"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-012",
+    "scenario": "late_declaration",
+    "variant": null,
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": 4100.0,
+    "truth": {
+      "estimate_amount_eur": 4250.0,
+      "estimate_date": "2026-10-16",
+      "image_damage_present": true,
+      "image_zone": "rear"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-013",
+    "scenario": "clean_covered",
+    "variant": null,
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": 1100.0,
+    "truth": {
+      "estimate_amount_eur": 1400.0,
+      "estimate_date": "2026-08-19",
+      "image_damage_present": true,
+      "image_zone": "right_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-014",
+    "scenario": "mechanical_failure",
+    "variant": null,
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 5000.0,
+      "estimate_date": "2026-12-05",
+      "image_damage_present": true,
+      "image_zone": "right_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-015",
+    "scenario": "unknown_policy",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [],
+    "expected_state": "invalid_input",
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 2550.0,
+      "estimate_date": "2026-06-07",
+      "image_damage_present": true,
+      "image_zone": "left_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-016",
+    "scenario": "amount_inflated",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-04"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 1100.0,
+      "estimate_date": "2026-04-13",
+      "image_damage_present": true,
+      "image_zone": "right_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-017",
+    "scenario": "out_of_period",
+    "variant": null,
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 1050.0,
+      "estimate_date": "2026-03-27",
+      "image_damage_present": true,
+      "image_zone": "left_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-018",
+    "scenario": "missing_estimate",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": null,
+      "estimate_date": null,
+      "image_damage_present": true,
+      "image_zone": "right_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-019",
+    "scenario": "out_of_period",
+    "variant": null,
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 3250.0,
+      "estimate_date": "2026-06-28",
+      "image_damage_present": true,
+      "image_zone": "left_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-020",
+    "scenario": "estimate_before_incident",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-04"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 4300.0,
+      "estimate_date": "2026-06-02",
+      "image_damage_present": true,
+      "image_zone": "rear"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-021",
+    "scenario": "estimate_before_incident",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-04"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 1550.0,
+      "estimate_date": "2026-06-12",
+      "image_damage_present": true,
+      "image_zone": "left_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-022",
+    "scenario": "clean_covered",
+    "variant": null,
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": 770.0,
+    "truth": {
+      "estimate_amount_eur": 850.0,
+      "estimate_date": "2026-06-18",
+      "image_damage_present": true,
+      "image_zone": "front"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-023",
+    "scenario": "late_declaration",
+    "variant": null,
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": 1050.0,
+    "truth": {
+      "estimate_amount_eur": 1350.0,
+      "estimate_date": "2026-04-30",
+      "image_damage_present": true,
+      "image_zone": "left_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-024",
+    "scenario": "image_no_damage",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [
+      "C-03"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 4350.0,
+      "estimate_date": "2026-02-17",
+      "image_damage_present": false,
+      "image_zone": null
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-025",
+    "scenario": "late_declaration",
+    "variant": null,
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": 3100.0,
+    "truth": {
+      "estimate_amount_eur": 3850.0,
+      "estimate_date": "2026-12-07",
+      "image_damage_present": true,
+      "image_zone": "rear"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-026",
+    "scenario": "date_and_amount",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-04"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 3850.0,
+      "estimate_date": "2026-03-14",
+      "image_damage_present": true,
+      "image_zone": "front"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-027",
+    "scenario": "clean_covered",
+    "variant": null,
+    "coverage_decision": "covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": 3880.0,
+    "truth": {
+      "estimate_amount_eur": 4450.0,
+      "estimate_date": "2026-10-14",
+      "image_damage_present": true,
+      "image_zone": "front"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-028",
+    "scenario": "mechanical_failure",
+    "variant": null,
+    "coverage_decision": "not_covered",
+    "route": "automatic",
+    "fraud_risk": "low",
+    "required_citations": [
+      "C-02"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 2750.0,
+      "estimate_date": "2026-03-08",
+      "image_damage_present": true,
+      "image_zone": "left_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-029",
+    "scenario": "zone_mismatch",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_risk": "high",
+    "required_citations": [
+      "C-04"
+    ],
+    "expected_state": null,
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 3650.0,
+      "estimate_date": "2026-07-12",
+      "image_damage_present": true,
+      "image_zone": "left_side"
+    }
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-030",
+    "scenario": "unsupported_file",
+    "variant": null,
+    "coverage_decision": "undetermined",
+    "route": "human_review",
+    "fraud_risk": "unknown",
+    "required_citations": [],
+    "expected_state": "invalid_input",
+    "eligible_amount_eur": null,
+    "truth": {
+      "estimate_amount_eur": 650.0,
+      "estimate_date": "2026-04-25",
+      "image_damage_present": true,
+      "image_zone": "right_side"
+    }
+  }
+]
